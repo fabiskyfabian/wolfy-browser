@@ -63,7 +63,7 @@ jobs:
           XPI="$(find artifacts -maxdepth 1 -type f -name '*.xpi' | head -n 1)"
           WOLFY_VERSION="${GITHUB_REF_NAME#v}"
           [[ "$WOLFY_VERSION" == "$GITHUB_REF_NAME" ]] && WOLFY_VERSION=0.1.0
-          WOLFY_VERSION="$WOLFY_VERSION" scripts/package-deb.sh "$PWD/firefox" "$PWD/$XPI"
+          WOLFY_VERSION="$WOLFY_VERSION" bash scripts/package-deb.sh "$PWD/firefox" "$PWD/$XPI"
       - name: Upload Debian package
         uses: actions/upload-artifact@v4
         with:
