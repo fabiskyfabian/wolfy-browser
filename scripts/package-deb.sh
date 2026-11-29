@@ -18,7 +18,7 @@ cp -a "$ROOT/homepage/." "$PKG/opt/wolfy/share/wolfy/homepage/"
 cp "$ROOT/theme/user.js" "$PKG/opt/wolfy/share/wolfy/profile-default/user.js"
 cp "$ROOT/theme/userChrome.css" "$PKG/opt/wolfy/share/wolfy/profile-default/chrome/userChrome.css"
 # Firefox installs signed XPIs from distribution/extensions at first run.
-cp "$EXTENSION_XPI" "$PKG/opt/wolfy/lib/distribution/extensions/ublock-origin@raymondhill.net.xpi"
+cp "$EXTENSION_XPI" "$PKG/opt/wolfy/lib/distribution/extensions/uBlock0@raymondhill.net.xpi"
 cp "$ROOT/branding/icons/wolfy.svg" "$PKG/usr/share/icons/hicolor/scalable/apps/wolfy.svg"
 cat > "$PKG/usr/bin/wolfy" <<'LAUNCH'
 #!/bin/sh
