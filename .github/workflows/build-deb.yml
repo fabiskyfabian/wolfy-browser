@@ -41,13 +41,20 @@ jobs:
           mkdir -p extension/filters
           curl -fL --retry 3 https://easylist.to/easylist/easylist.txt -o extension/filters/easylist.txt
           curl -fL --retry 3 https://easylist.to/easylist/easyprivacy.txt -o extension/filters/easyprivacy.txt
+      - name: Diagnose Mozilla AMO secrets (values never printed)
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          test -n "$AMO_JWT_ISSUER" || (echo "AMO_JWT_ISSUER is missing" >&2; exit 1)
+          test -n "$AMO_JWT_SECRET" || (echo "AMO_JWT_SECRET is missing" >&2; exit 1)
+          case "$AMO_JWT_ISSUER" in user:*) echo "Issuer format looks like a Mozilla user API key.";; *) echo "Issuer format is not the expected user:<id>:<key> form." >&2; exit 1;; esac
+          test "${#AMO_JWT_SECRET}" -ge 32 || (echo "AMO_JWT_SECRET length is unexpectedly short." >&2; exit 1)
       - name: Sign extension with Mozilla AMO
         env:
           AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
           AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: |
-          test -n "$AMO_JWT_ISSUER" || (echo "Missing AMO_JWT_ISSUER secret" >&2; exit 1)
-          test -n "$AMO_JWT_SECRET" || (echo "Missing AMO_JWT_SECRET secret" >&2; exit 1)
           web-ext sign --source-dir extension --artifacts-dir artifacts --channel unlisted --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
           XPI="$(find artifacts -maxdepth 1 -type f -name '*.xpi' | head -n 1)"
           test -n "$XPI"
