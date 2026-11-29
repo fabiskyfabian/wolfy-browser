@@ -12,65 +12,39 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y curl ca-certificates dpkg-dev unzip libgtk-3-0 libdbus-glib-1-2 libxt6 libasound2t64 libnss3 libx11-xcb1 libxcomposite1 libxdamage1 libxrandr2 libgbm1
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-      - name: Install Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install build tools
-        run: |
-          cargo install wasm-pack --locked
-          npm install --global web-ext
-      - name: Test Rust adapter
-        working-directory: adblock
-        run: cargo test
-      - name: Build WebAssembly adapter
-        run: wasm-pack build adblock --release --target web --out-dir ../extension/wasm --out-name wolfy_adblock
-      - name: Download filter lists
-        run: |
-          mkdir -p extension/filters
-          curl -fL --retry 3 https://easylist.to/easylist/easylist.txt -o extension/filters/easylist.txt
-          curl -fL --retry 3 https://easylist.to/easylist/easyprivacy.txt -o extension/filters/easyprivacy.txt
-      - name: Diagnose Mozilla AMO secrets (values never printed)
-        env:
-          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
-          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
-        run: |
-          test -n "$AMO_JWT_ISSUER" || (echo "AMO_JWT_ISSUER is missing" >&2; exit 1)
-          test -n "$AMO_JWT_SECRET" || (echo "AMO_JWT_SECRET is missing" >&2; exit 1)
-          case "$AMO_JWT_ISSUER" in user:*) echo "Issuer format looks like a Mozilla user API key.";; *) echo "Issuer format is not the expected user:<id>:<key> form." >&2; exit 1;; esac
-          test "${#AMO_JWT_SECRET}" -ge 32 || (echo "AMO_JWT_SECRET length is unexpectedly short." >&2; exit 1)
-      - name: Sign extension with Mozilla AMO
-        env:
-          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
-          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
-        run: |
-          web-ext sign --source-dir extension --artifacts-dir artifacts --channel unlisted --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
-          XPI="$(find artifacts -maxdepth 1 -type f -name '*.xpi' | head -n 1)"
-          test -n "$XPI"
-          unzip -t "$XPI"
+
       - name: Download official Firefox ESR
         run: |
           mkdir -p firefox
           curl -fL --retry 3 'https://download.mozilla.org/?product=firefox-esr-latest&os=linux64&lang=en-US' -o firefox.tar.xz
           tar -xf firefox.tar.xz -C firefox --strip-components=1
           test -x firefox/firefox
+
+      - name: Download official uBlock Origin XPI
+        run: |
+          mkdir -p artifacts
+          curl -fL --retry 3 'https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi' -o artifacts/ublock-origin.xpi
+          unzip -t artifacts/ublock-origin.xpi
+
       - name: Build Debian package
         run: |
-          XPI="$(find artifacts -maxdepth 1 -type f -name '*.xpi' | head -n 1)"
           WOLFY_VERSION="${GITHUB_REF_NAME#v}"
           [[ "$WOLFY_VERSION" == "$GITHUB_REF_NAME" ]] && WOLFY_VERSION=0.1.0
-          WOLFY_VERSION="$WOLFY_VERSION" bash scripts/package-deb.sh "$PWD/firefox" "$PWD/$XPI"
+          WOLFY_VERSION="$WOLFY_VERSION" bash scripts/package-deb.sh "$PWD/firefox" "$PWD/artifacts/ublock-origin.xpi"
+
+      - name: Inspect Debian package
+        run: |
+          dpkg-deb --info dist/*.deb
+          dpkg-deb --contents dist/*.deb | grep -E 'wolfy|ublock-origin|firefox/firefox'
+
       - name: Upload Debian package
         uses: actions/upload-artifact@v4
         with:
