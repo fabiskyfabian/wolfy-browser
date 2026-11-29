@@ -1,0 +1,10 @@
+/build/
+/dist/
+/artifacts/
+/target/
+/node_modules/
+*.xpi
+*.wasm
+*.deb
+.env
+.env.*
