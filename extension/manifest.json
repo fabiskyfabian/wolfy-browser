@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "Wolfy Shield",
+  "version": "0.1.0",
+  "description": "Rust-powered network content blocking for Wolfy Browser.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "wolfy-shield@wolfy-browser.local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "tabs",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_title": "Wolfy Shield",
+    "default_popup": "popup.html"
+  }
+}
