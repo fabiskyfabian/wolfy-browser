@@ -29,6 +29,11 @@ PROFILE="${XDG_CONFIG_HOME:-$HOME/.config}/wolfy/profile"
 if [ ! -d "$PROFILE" ]; then
   mkdir -p "$PROFILE/chrome"
   cp -a /opt/wolfy/share/wolfy/profile-default/. "$PROFILE/"
+else
+  mkdir -p "$PROFILE/chrome"
+  # Refresh Wolfy-managed defaults and chrome styling on package upgrades.
+  cp /opt/wolfy/share/wolfy/profile-default/user.js "$PROFILE/user.js"
+  cp /opt/wolfy/share/wolfy/profile-default/chrome/userChrome.css "$PROFILE/chrome/userChrome.css"
 fi
 exec /opt/wolfy/lib/firefox --no-remote --profile "$PROFILE" "$@"
 LAUNCH
