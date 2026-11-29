@@ -2,9 +2,9 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN_DIR="${1:-}"
-XPI="${2:-}"
-if [[ -z "$BIN_DIR" || ! -x "$BIN_DIR/firefox" || -z "$XPI" || ! -s "$XPI" ]]; then
-  echo "Usage: $0 /path/to/firefox-esr /path/to/signed-wolfy-shield.xpi" >&2
+EXTENSION_XPI="${2:-}"
+if [[ -z "$BIN_DIR" || ! -x "$BIN_DIR/firefox" || -z "$EXTENSION_XPI" || ! -s "$EXTENSION_XPI" ]]; then
+  echo "Usage: bash $0 /path/to/firefox-esr /path/to/ublock-origin.xpi" >&2
   exit 2
 fi
 ARCH="$(dpkg --print-architecture)"
@@ -17,7 +17,8 @@ cp -a "$BIN_DIR/." "$PKG/opt/wolfy/lib/"
 cp -a "$ROOT/homepage/." "$PKG/opt/wolfy/share/wolfy/homepage/"
 cp "$ROOT/theme/user.js" "$PKG/opt/wolfy/share/wolfy/profile-default/user.js"
 cp "$ROOT/theme/userChrome.css" "$PKG/opt/wolfy/share/wolfy/profile-default/chrome/userChrome.css"
-cp "$XPI" "$PKG/opt/wolfy/lib/distribution/extensions/wolfy-shield@wolfy-browser.local.xpi"
+# Firefox installs signed XPIs from distribution/extensions at first run.
+cp "$EXTENSION_XPI" "$PKG/opt/wolfy/lib/distribution/extensions/ublock-origin@raymondhill.net.xpi"
 cp "$ROOT/branding/icons/wolfy.svg" "$PKG/usr/share/icons/hicolor/scalable/apps/wolfy.svg"
 cat > "$PKG/usr/bin/wolfy" <<'LAUNCH'
 #!/bin/sh
@@ -33,7 +34,7 @@ chmod 0755 "$PKG/usr/bin/wolfy"
 cat > "$PKG/usr/share/applications/wolfy.desktop" <<'DESKTOP'
 [Desktop Entry]
 Name=Wolfy Browser
-Comment=Firefox ESR with Wolfy Arctic privacy protection
+Comment=Firefox ESR with uBlock Origin and Arctic theme
 Exec=/usr/bin/wolfy %u
 Icon=wolfy
 Terminal=false
@@ -51,8 +52,8 @@ Architecture: amd64
 Maintainer: Wolfy Browser contributors
 Depends: ca-certificates, libgtk-3-0 | libgtk-3-0t64, libdbus-glib-1-2, libxt6, libasound2 | libasound2t64, libnss3, libx11-xcb1, libxcomposite1, libxdamage1, libxrandr2, libgbm1
 Description: Wolfy private Firefox ESR browser
- Wolfy Arctic is a Firefox ESR based browser with a signed
- Rust-powered network content blocker.
+ Wolfy Arctic is a Firefox ESR based browser with the official
+ Mozilla-signed uBlock Origin extension bundled.
 CONTROL
 cat > "$PKG/DEBIAN/postinst" <<'POST'
 #!/bin/sh
