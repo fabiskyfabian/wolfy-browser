@@ -3,8 +3,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN_DIR="${1:-}"
 EXTENSION_XPI="${2:-}"
-if [[ -z "$BIN_DIR" || ! -x "$BIN_DIR/firefox" || -z "$EXTENSION_XPI" || ! -s "$EXTENSION_XPI" ]]; then
-  echo "Usage: bash $0 /path/to/firefox-esr /path/to/ublock-origin.xpi" >&2
+NEWTAB_XPI="${3:-}"
+if [[ -z "$BIN_DIR" || ! -x "$BIN_DIR/firefox" || -z "$EXTENSION_XPI" || ! -s "$EXTENSION_XPI" || -z "$NEWTAB_XPI" || ! -s "$NEWTAB_XPI" ]]; then
+  echo "Usage: bash $0 /path/to/firefox-esr /path/to/ublock-origin.xpi /path/to/wolfy-home.xpi" >&2
   exit 2
 fi
 ARCH="$(dpkg --print-architecture)"
@@ -19,6 +20,7 @@ cp "$ROOT/theme/user.js" "$PKG/opt/wolfy/share/wolfy/profile-default/user.js"
 cp "$ROOT/theme/userChrome.css" "$PKG/opt/wolfy/share/wolfy/profile-default/chrome/userChrome.css"
 # Firefox installs signed XPIs from distribution/extensions at first run.
 cp "$EXTENSION_XPI" "$PKG/opt/wolfy/lib/distribution/extensions/uBlock0@raymondhill.net.xpi"
+cp "$NEWTAB_XPI" "$PKG/opt/wolfy/lib/distribution/extensions/wolfy-home@wolfy-browser.local.xpi"
 cp "$ROOT/branding/icons/wolfy.svg" "$PKG/usr/share/icons/hicolor/scalable/apps/wolfy.svg"
 cat > "$PKG/usr/bin/wolfy" <<'LAUNCH'
 #!/bin/sh
@@ -34,7 +36,7 @@ chmod 0755 "$PKG/usr/bin/wolfy"
 cat > "$PKG/usr/share/applications/wolfy.desktop" <<'DESKTOP'
 [Desktop Entry]
 Name=Wolfy Browser
-Comment=Firefox ESR with uBlock Origin and Arctic theme
+Comment=Firefox ESR with Wolfy Arctic New Tab and uBlock Origin
 Exec=/usr/bin/wolfy %u
 Icon=wolfy
 Terminal=false
