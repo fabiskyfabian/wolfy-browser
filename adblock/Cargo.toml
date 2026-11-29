@@ -1,0 +1,13 @@
+[package]
+name = "wolfy-adblock-core"
+version = "0.1.0"
+edition = "2021"
+license = "MPL-2.0"
+description = "WebAssembly adapter for Brave adblock-rust in Wolfy Browser"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+adblock = { version = "=0.13.6", default-features = true }
+wasm-bindgen = "0.2"
