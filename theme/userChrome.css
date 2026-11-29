@@ -1,0 +1,37 @@
+/* Wolfy Arctic minimal chrome */
+:root {
+  --wolfy-bg: #111923;
+  --wolfy-surface: #1b2938;
+  --wolfy-line: #31485d;
+  --wolfy-text: #e7f0f8;
+  --wolfy-muted: #91a8bb;
+  --wolfy-accent: #91c8f2;
+  --toolbar-bgcolor: var(--wolfy-bg) !important;
+  --toolbar-color: var(--wolfy-text) !important;
+  --tab-selected-bgcolor: #26394c !important;
+  --lwt-accent-color: var(--wolfy-bg) !important;
+  --lwt-text-color: var(--wolfy-text) !important;
+}
+#navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar {
+  background: var(--wolfy-bg) !important;
+  color: var(--wolfy-text) !important;
+  border-color: var(--wolfy-line) !important;
+}
+#urlbar-background, .searchbar-textbox {
+  background: var(--wolfy-surface) !important;
+  border: 1px solid var(--wolfy-line) !important;
+  border-radius: 12px !important;
+}
+.tabbrowser-tab[selected] .tab-background {
+  background: #26394c !important;
+  border-radius: 9px 9px 0 0 !important;
+}
+.tabbrowser-tab:not([selected]):hover .tab-background {
+  background: #1b2938 !important;
+}
+#identity-box, #tracking-protection-icon-container {
+  color: var(--wolfy-accent) !important;
+}
+#navigator-toolbox {
+  border-bottom: 1px solid var(--wolfy-line) !important;
+}
