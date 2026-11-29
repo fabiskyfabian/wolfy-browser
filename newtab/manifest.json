@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "Wolfy Home",
+  "version": "0.2.0",
+  "description": "Arctic New Tab page for Wolfy Browser.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "wolfy-home@wolfy-browser.local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": []
+}
