@@ -1,4 +1,4 @@
-/* Wolfy Arctic minimal chrome */
+/* Wolfy Arctic browser chrome */
 :root {
   --wolfy-bg: #111923;
   --wolfy-surface: #1b2938;
@@ -11,6 +11,9 @@
   --tab-selected-bgcolor: #26394c !important;
   --lwt-accent-color: var(--wolfy-bg) !important;
   --lwt-text-color: var(--wolfy-text) !important;
+}
+* {
+  font-family: "Inter", "Noto Sans", "DejaVu Sans", sans-serif !important;
 }
 #navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar {
   background: var(--wolfy-bg) !important;
@@ -28,6 +31,10 @@
 }
 .tabbrowser-tab:not([selected]):hover .tab-background {
   background: #1b2938 !important;
+}
+.tabbrowser-tab .tab-text {
+  font-weight: 550 !important;
+  letter-spacing: -.01em !important;
 }
 #identity-box, #tracking-protection-icon-container {
   color: var(--wolfy-accent) !important;
