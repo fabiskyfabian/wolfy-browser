@@ -39,7 +39,7 @@ jobs:
 
       - name: Test Rust adapter
         working-directory: adblock
-        run: cargo test --locked || cargo test
+        run: cargo test
 
       - name: Build Rust adapter to WebAssembly
         run: wasm-pack build adblock --release --target web --out-dir ../extension/wasm --out-name wolfy_adblock
@@ -58,6 +58,9 @@ jobs:
           test -n "$AMO_JWT_ISSUER" || (echo "Missing AMO_JWT_ISSUER secret" >&2; exit 1)
           test -n "$AMO_JWT_SECRET" || (echo "Missing AMO_JWT_SECRET secret" >&2; exit 1)
           web-ext sign --source-dir extension --artifacts-dir artifacts --channel unlisted --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
+          XPI="$(find artifacts -maxdepth 1 -type f -name '*.xpi' | head -n 1)"
+          test -n "$XPI"
+          unzip -t "$XPI"
 
       - name: Download official Firefox ESR
         run: |
