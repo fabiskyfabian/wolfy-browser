@@ -12,44 +12,35 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Install build dependencies
+      - uses: actions/checkout@v4
+      - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y curl ca-certificates dpkg-dev libgtk-3-0 libdbus-glib-1-2 libxt6 libasound2t64 libnss3 libx11-xcb1 libxcomposite1 libxdamage1 libxrandr2 libgbm1
-
-      - name: Set up Rust
+          sudo apt-get install -y curl ca-certificates dpkg-dev unzip libgtk-3-0 libdbus-glib-1-2 libxt6 libasound2t64 libnss3 libx11-xcb1 libxcomposite1 libxdamage1 libxrandr2 libgbm1
+      - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
-
-      - name: Set up Node
+      - name: Install Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Install wasm-pack and web-ext
+      - name: Install build tools
         run: |
           cargo install wasm-pack --locked
           npm install --global web-ext
-
       - name: Test Rust adapter
         working-directory: adblock
         run: cargo test
-
-      - name: Build Rust adapter to WebAssembly
+      - name: Build WebAssembly adapter
         run: wasm-pack build adblock --release --target web --out-dir ../extension/wasm --out-name wolfy_adblock
-
-      - name: Fetch filter lists
+      - name: Download filter lists
         run: |
           mkdir -p extension/filters
           curl -fL --retry 3 https://easylist.to/easylist/easylist.txt -o extension/filters/easylist.txt
           curl -fL --retry 3 https://easylist.to/easylist/easyprivacy.txt -o extension/filters/easyprivacy.txt
-
       - name: Sign extension with Mozilla AMO
         env:
           AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
@@ -61,22 +52,18 @@ jobs:
           XPI="$(find artifacts -maxdepth 1 -type f -name '*.xpi' | head -n 1)"
           test -n "$XPI"
           unzip -t "$XPI"
-
       - name: Download official Firefox ESR
         run: |
           mkdir -p firefox
           curl -fL --retry 3 'https://download.mozilla.org/?product=firefox-esr-latest&os=linux64&lang=en-US' -o firefox.tar.xz
           tar -xf firefox.tar.xz -C firefox --strip-components=1
           test -x firefox/firefox
-
-      - name: Package Debian
+      - name: Build Debian package
         run: |
           XPI="$(find artifacts -maxdepth 1 -type f -name '*.xpi' | head -n 1)"
-          test -n "$XPI"
           WOLFY_VERSION="${GITHUB_REF_NAME#v}"
           [[ "$WOLFY_VERSION" == "$GITHUB_REF_NAME" ]] && WOLFY_VERSION=0.1.0
           WOLFY_VERSION="$WOLFY_VERSION" scripts/package-deb.sh "$PWD/firefox" "$PWD/$XPI"
-
       - name: Upload Debian package
         uses: actions/upload-artifact@v4
         with:
