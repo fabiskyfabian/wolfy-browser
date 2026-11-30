@@ -1,0 +1,13 @@
+[package]
+name = "wolfy-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+cef-runtime = ["dep:cef"]
+
+[dependencies]
+thiserror.workspace = true
+cef = { version = "158.0.0", optional = true }

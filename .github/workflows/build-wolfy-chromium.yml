@@ -1,0 +1,31 @@
+name: Build Wolfy Chromium shell
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "wolfy-chromium/**"
+      - ".github/workflows/build-wolfy-chromium.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux development libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libfontconfig1-dev libfreetype6-dev libgl1-mesa-dev
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+      - name: Check workspace
+        working-directory: wolfy-chromium
+        run: cargo check --workspace
+      - name: Run core tests
+        working-directory: wolfy-chromium
+        run: cargo test -p wolfy-core

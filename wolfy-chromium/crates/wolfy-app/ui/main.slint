@@ -1,0 +1,141 @@
+import { Button } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: "Wolfy Browser";
+    width: 1240px;
+    height: 800px;
+    min-width: 820px;
+    min-height: 560px;
+    background: #f4f5f8;
+
+    in-out property <string> address: "wolfy://newtab";
+    in-out property <string> status: "Welcome to Wolfy";
+    callback navigate(string);
+
+    VerticalLayout {
+        spacing: 0px;
+
+        Rectangle {
+            height: 42px;
+            background: #e9ebf0;
+            HorizontalLayout {
+                padding-left: 16px;
+                padding-right: 16px;
+                alignment: center;
+                spacing: 8px;
+
+                Rectangle { width: 12px; height: 12px; border-radius: 6px; background: #ff605c; }
+                Rectangle { width: 12px; height: 12px; border-radius: 6px; background: #ffbd44; }
+                Rectangle { width: 12px; height: 12px; border-radius: 6px; background: #00ca4e; }
+                Text {
+                    text: "WOLFY";
+                    color: #536174;
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+                Rectangle { }
+                Text {
+                    text: "Chromium Edition";
+                    color: #8993a2;
+                    font-size: 11px;
+                }
+            }
+        }
+
+        Rectangle {
+            height: 48px;
+            background: #e9ebf0;
+            HorizontalLayout {
+                padding-left: 12px;
+                padding-right: 12px;
+                spacing: 7px;
+                alignment: center;
+
+                Button { text: "‹"; }
+                Button { text: "›"; }
+                Button { text: "↻"; }
+                Rectangle {
+                    height: 34px;
+                    border-radius: 10px;
+                    background: #ffffff;
+                    border-width: 1px;
+                    border-color: #dce1e9;
+                    HorizontalLayout {
+                        padding-left: 12px;
+                        padding-right: 8px;
+                        alignment: center;
+                        TextInput {
+                            text: root.address;
+                            color: #263246;
+                            font-size: 13px;
+                            accepted => { root.navigate(self.text); }
+                        }
+                        Button {
+                            text: "Go";
+                            clicked => { root.navigate(root.address); }
+                        }
+                    }
+                }
+                Button { text: "+"; }
+                Button { text: "⋯"; }
+            }
+        }
+
+        Rectangle {
+            height: 1px;
+            background: #dce1e9;
+        }
+
+        Rectangle {
+            background: #ffffff;
+            VerticalLayout {
+                alignment: center;
+                spacing: 14px;
+                Text {
+                    text: "🐺";
+                    font-size: 56px;
+                    horizontal-alignment: center;
+                }
+                Text {
+                    text: "Wolfy";
+                    color: #1c2b42;
+                    font-size: 34px;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                }
+                Text {
+                    text: "A calmer way to browse.";
+                    color: #7d899a;
+                    font-size: 14px;
+                    horizontal-alignment: center;
+                }
+                Rectangle { height: 10px; }
+                Text {
+                    text: "Chromium engine connection is under construction";
+                    color: #9aa4b2;
+                    font-size: 12px;
+                    horizontal-alignment: center;
+                }
+                Text {
+                    text: root.status;
+                    color: #a0a8b4;
+                    font-size: 11px;
+                    horizontal-alignment: center;
+                }
+            }
+        }
+
+        Rectangle {
+            height: 28px;
+            background: #f4f5f8;
+            HorizontalLayout {
+                padding-left: 14px;
+                padding-right: 14px;
+                alignment: center;
+                Text { text: "WOLFY 0.1.0 · LINUX"; color: #929cab; font-size: 10px; }
+                Rectangle { }
+                Text { text: "Privacy-first · Chromium"; color: #929cab; font-size: 10px; }
+            }
+        }
+    }
+}

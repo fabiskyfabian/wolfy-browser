@@ -1,0 +1,18 @@
+[browser]
+name = "Wolfy"
+version = "0.1.0"
+homepage = "wolfy://newtab"
+search_engine = "https://www.google.com/search?q={query}"
+
+[engine]
+kind = "cef"
+# CEF binary distribution will be pinned during runtime integration.
+# Do not compile the full Chromium source tree for local development.
+
+[profile]
+directory = "~/.config/wolfy/chromium"
+restore_session = true
+
+[privacy]
+do_not_track = true
+https_only = true
