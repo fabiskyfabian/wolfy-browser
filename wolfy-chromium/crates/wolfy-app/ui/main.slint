@@ -23,22 +23,12 @@ export component MainWindow inherits Window {
                 padding-right: 16px;
                 alignment: center;
                 spacing: 8px;
-
                 Rectangle { width: 12px; height: 12px; border-radius: 6px; background: #ff605c; }
                 Rectangle { width: 12px; height: 12px; border-radius: 6px; background: #ffbd44; }
                 Rectangle { width: 12px; height: 12px; border-radius: 6px; background: #00ca4e; }
-                Text {
-                    text: "WOLFY";
-                    color: #536174;
-                    font-size: 12px;
-                    font-weight: 700;
-                }
+                Text { text: "WOLFY"; color: #536174; font-size: 12px; font-weight: 700; }
                 Rectangle { }
-                Text {
-                    text: "Chromium Edition";
-                    color: #8993a2;
-                    font-size: 11px;
-                }
+                Text { text: "Chromium Edition"; color: #8993a2; font-size: 11px; }
             }
         }
 
@@ -50,7 +40,6 @@ export component MainWindow inherits Window {
                 padding-right: 12px;
                 spacing: 7px;
                 alignment: center;
-
                 Button { text: "‹"; }
                 Button { text: "›"; }
                 Button { text: "↻"; }
@@ -64,16 +53,13 @@ export component MainWindow inherits Window {
                         padding-left: 12px;
                         padding-right: 8px;
                         alignment: center;
-                        TextInput {
+                        address_input := TextInput {
                             text: root.address;
                             color: #263246;
                             font-size: 13px;
-                            accepted => { root.navigate(self.text); }
+                            accepted => { root.address = self.text; root.navigate(self.text); }
                         }
-                        Button {
-                            text: "Go";
-                            clicked => { root.navigate(root.address); }
-                        }
+                        Button { text: "Go"; clicked => { root.address = address_input.text; root.navigate(address_input.text); } }
                     }
                 }
                 Button { text: "+"; }
@@ -81,47 +67,19 @@ export component MainWindow inherits Window {
             }
         }
 
-        Rectangle {
-            height: 1px;
-            background: #dce1e9;
-        }
+        Rectangle { height: 1px; background: #dce1e9; }
 
         Rectangle {
             background: #ffffff;
             VerticalLayout {
                 alignment: center;
                 spacing: 14px;
-                Text {
-                    text: "🐺";
-                    font-size: 56px;
-                    horizontal-alignment: center;
-                }
-                Text {
-                    text: "Wolfy";
-                    color: #1c2b42;
-                    font-size: 34px;
-                    font-weight: 700;
-                    horizontal-alignment: center;
-                }
-                Text {
-                    text: "A calmer way to browse.";
-                    color: #7d899a;
-                    font-size: 14px;
-                    horizontal-alignment: center;
-                }
+                Text { text: "🐺"; font-size: 56px; horizontal-alignment: center; }
+                Text { text: "Wolfy"; color: #1c2b42; font-size: 34px; font-weight: 700; horizontal-alignment: center; }
+                Text { text: "A calmer way to browse."; color: #7d899a; font-size: 14px; horizontal-alignment: center; }
                 Rectangle { height: 10px; }
-                Text {
-                    text: "Chromium engine connection is under construction";
-                    color: #9aa4b2;
-                    font-size: 12px;
-                    horizontal-alignment: center;
-                }
-                Text {
-                    text: root.status;
-                    color: #a0a8b4;
-                    font-size: 11px;
-                    horizontal-alignment: center;
-                }
+                Text { text: "Chromium engine connection is under construction"; color: #9aa4b2; font-size: 12px; horizontal-alignment: center; }
+                Text { text: root.status; color: #a0a8b4; font-size: 11px; horizontal-alignment: center; }
             }
         }
 
