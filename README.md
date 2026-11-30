@@ -1,29 +1,33 @@
-# Wolfy Browser — Arctic Edition
+# Wolfy Browser
 
-Firefox ESR-based Linux browser customization for Deepin 25 x86_64. The Debian package is built by GitHub Actions; end users do not compile locally.
+Wolfy is a Linux desktop browser project targeting Deepin 25 x86_64.
 
-## Release build
+## Current development direction
 
-The workflow downloads the official Mozilla Firefox ESR Linux x86_64 binary and the official Mozilla Add-ons listing for uBlock Origin, verifies the XPI archive, then bundles both with Wolfy's dedicated profile, homepage, theme, and Debian launcher.
+The next-generation browser is the **Rust + Chromium Edition** in [wolfy-chromium/](wolfy-chromium/). It uses a Rust application core, a macOS-inspired Slint interface, and Chromium Embedded Framework (CEF) as the planned browser runtime. The initial workspace and UI shell are committed; CEF rendering and process integration are still in development.
 
-No Mozilla AMO API credentials or custom extension signing are required. uBlock Origin is installed as a Mozilla-signed extension from its official add-ons distribution endpoint.
+### Chromium edition
 
-## Current scope
+See [wolfy-chromium/README.md](wolfy-chromium/README.md) for architecture, prerequisites, build instructions, and milestones.
 
-- Firefox ESR / Gecko engine.
-- Wolfy Arctic profile theme and custom homepage.
-- Official uBlock Origin extension bundled through Firefox's distribution/extensions mechanism.
-- Dedicated Wolfy profile under `~/.config/wolfy/profile`.
+The project uses prebuilt CEF distributions rather than compiling all of Chromium locally. The CEF runtime must be integrated and tested before this edition can be called a usable web browser.
+
+## Legacy edition
+
+The previous Firefox ESR / Gecko implementation is retained in the existing root-level packaging, profile, theme, and extension files. Its Debian build workflow remains available while the Chromium edition is developed.
+
+- Firefox ESR with Wolfy Arctic profile theme.
+- Official uBlock Origin distribution.
+- Dedicated profile under ~/.config/wolfy/profile.
 - Debian package for amd64 / Deepin 25.
 
-## Build and verification
+## Build pipelines
 
-Pushes to `main` trigger GitHub Actions. The artifact is published as `wolfy-browser-amd64-deb` once the package build and inspection steps pass. A successful package build does not replace runtime testing on Deepin 25.
+- .github/workflows/build-deb.yml builds the legacy Firefox Debian package.
+- .github/workflows/build-wolfy-chromium.yml checks the Rust Chromium workspace and runs core tests.
 
-## Privacy and limitations
-
-Wolfy-specific preferences disable Mozilla telemetry uploads and enable Firefox tracking protection and HTTPS-only mode. Firefox updates still need a defined maintenance strategy; the included Firefox build is a snapshot from the build date. The user's browser profile is separate from the system Firefox profile.
+A successful CI build checks compilation only; it does not replace runtime testing on Deepin 25.
 
 ## Licensing
 
-Wolfy-specific files are MIT licensed. Firefox and uBlock Origin remain under their upstream licenses and terms. See `THIRD_PARTY_NOTICES.md`.
+Wolfy-specific code is MIT licensed. Firefox, Chromium/CEF, uBlock Origin, and other dependencies retain their upstream licenses. See THIRD_PARTY_NOTICES.md and the Chromium edition documentation.
