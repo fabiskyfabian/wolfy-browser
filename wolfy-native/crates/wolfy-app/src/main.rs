@@ -77,12 +77,11 @@ fn build_window(app: &adw::Application) {
         webview_for_address.load_uri(&uri);
     });
 
+    let address_for_uri = address.clone();
     let webview_for_uri = webview.clone();
     webview.connect_uri_notify(move |_| {
         if let Some(uri) = webview_for_uri.uri() {
-            // Keep the address bar synchronized with redirects and link navigation.
-            // The entry is updated below through the shared GTK object.
-            let _ = uri;
+            address_for_uri.set_text(uri.as_str());
         }
     });
 
@@ -93,7 +92,7 @@ fn build_window(app: &adw::Application) {
     window.present();
 }
 
-fn main() -> glib::ExitCode {
+fn main() -> gtk::glib::ExitCode {
     let app = adw::Application::builder()
         .application_id("com.fabiskyfabian.Wolfy")
         .build();
