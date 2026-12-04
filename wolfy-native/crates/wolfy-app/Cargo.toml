@@ -1,0 +1,10 @@
+[package]
+name = "wolfy-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+adw.workspace = true
+gtk.workspace = true
+webkit6.workspace = true
